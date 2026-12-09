@@ -25,6 +25,7 @@ const MAX_CHARS = 180;
 const UPGRADE_LINE =
   "Char sliced spring onions in smoking-hot oil until the edges blacken, then pour that smoky scallion oil over the noodles until the whole bowl smells like a ramen shop.";
 
+// The guard below treats the line as a contract, not a suggestion: any drift past the limit or past one sentence stops the run before a bad entry can ship.
 function checkLine(line: string): void {
   if (line.length === 0) {
     throw new Error("entry line must not be empty");
